@@ -1,0 +1,6 @@
+# Cloudflare Pages / Netlify routing aliases (only effective on supported hosts)
+/story /story/ 301
+/interests /interests/ 301
+/projects /projects/ 301
+/expertise /expertise/ 301
+/connect /connect/ 301

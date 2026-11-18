@@ -1,4 +1,3 @@
-# Search engines may crawl this public portfolio.
 User-agent: *
 Allow: /
 
