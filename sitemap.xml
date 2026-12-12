@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rinshid.dev/</loc>
+    <loc>https://rinshid.dev/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/story/</loc>
+    <loc>https://rinshid.dev/story/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/interests/</loc>
+    <loc>https://rinshid.dev/interests/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/projects/</loc>
+    <loc>https://rinshid.dev/projects/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/expertise/</loc>
+    <loc>https://rinshid.dev/expertise/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/connect/</loc>
+    <loc>https://rinshid.dev/connect/</loc><lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

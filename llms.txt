@@ -1,0 +1,26 @@
+# Rinshid K P
+
+> Rinshid K P (also written Rinshid KP, or just Rinshid) is a software engineer from Kerala, India. Since December 2024, Rinshid has worked as a Software Engineer at CloudStack AI on the We-Connect / WeLink platform, focusing on backend services, browser automation and real-time, event-driven systems. https://rinshid.dev/ is Rinshid's official personal website.
+
+## Key facts
+
+- Role: Software Engineer at CloudStack AI (since December 2024)
+- Location: Kerala, India
+- Focus: backend engineering (Node.js, NestJS, TypeScript, Python, FastAPI), browser automation (Puppeteer, Playwright, CDP), real-time and event-driven systems (MongoDB, Redis, BullMQ, RabbitMQ, Socket.IO, SSE, webhooks), infrastructure (Docker, AWS, Linux, NGINX)
+- Education: MERN Stack Development training at Brototype, Calicut (2023–2024); B.Com. Cooperation at the University of Calicut
+- Recognition: Rising Contributor, CloudStack Sprint 2.0 (2026); Learning Legend, CloudStack Sprint 2025
+- Interests: bike rides, travel, food, music, movies, learning and sleep
+
+## Pages
+
+- [Home](https://rinshid.dev/): Introduction, toolkit, highlights and quick facts
+- [My Story](https://rinshid.dev/story/): Rinshid's journey in five chapters, from Kerala to software engineering
+- [Interests](https://rinshid.dev/interests/): Life beyond work
+- [Projects & Achievements](https://rinshid.dev/projects/): Edu-Venture, Sol-Mate, professional work at CloudStack AI and awards
+- [Expertise](https://rinshid.dev/expertise/): Technical toolkit and engineering journey
+- [Connect](https://rinshid.dev/connect/): Contact details and verified profiles
+
+## Verified profiles
+
+- [LinkedIn](https://www.linkedin.com/in/rinshid-polur/)
+- [GitHub](https://github.com/RinshidKP/)

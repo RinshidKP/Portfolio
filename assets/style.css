@@ -16,3 +16,4 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 #main-content:focus{outline:none}
 [id]{scroll-margin-top:90px}
 @media(max-width:380px){.card-grid.four{grid-template-columns:1fr}.interest-card{min-height:145px}}
+.facts{min-height:0}.facts p{margin-top:0;color:#ccdae5;font-size:1.05rem}.facts ul{margin:0;padding-left:1.2em;color:var(--muted)}.facts li{margin:.45em 0}.facts strong{color:var(--text)}.facts a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
