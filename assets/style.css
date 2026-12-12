@@ -17,3 +17,4 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 [id]{scroll-margin-top:90px}
 @media(max-width:380px){.card-grid.four{grid-template-columns:1fr}.interest-card{min-height:145px}}
 .facts{min-height:0}.facts p{margin-top:0;color:#ccdae5;font-size:1.05rem}.facts ul{margin:0;padding-left:1.2em;color:var(--muted)}.facts li{margin:.45em 0}.facts strong{color:var(--text)}.facts a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.project-detail .panel h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}.detail-list{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}.detail-list li{margin:.45em 0}.detail-list strong{color:var(--text)}

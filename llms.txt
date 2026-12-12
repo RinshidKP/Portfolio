@@ -17,6 +17,8 @@
 - [My Story](https://rinshid.dev/story/): Rinshid's journey in five chapters, from Kerala to software engineering
 - [Interests](https://rinshid.dev/interests/): Life beyond work
 - [Projects & Achievements](https://rinshid.dev/projects/): Edu-Venture, Sol-Mate, professional work at CloudStack AI and awards
+- [Edu-Venture](https://rinshid.dev/projects/edu-venture/): MERN study-abroad platform connecting students with consultants (React, Node.js, Express, MongoDB, Socket.IO, Stripe); designed and built solo, frontend and backend
+- [Sol-Mate](https://rinshid.dev/projects/sol-mate/): Footwear e-commerce app with cart, coupons, wallet, Razorpay checkout and admin dashboard (Node.js, Express, MongoDB, EJS); designed and built solo, frontend and backend
 - [Expertise](https://rinshid.dev/expertise/): Technical toolkit and engineering journey
 - [Connect](https://rinshid.dev/connect/): Contact details and verified profiles
 
@@ -24,3 +26,4 @@
 
 - [LinkedIn](https://www.linkedin.com/in/rinshid-polur/)
 - [GitHub](https://github.com/RinshidKP/)
+- [Instagram](https://www.instagram.com/itsrinshid/)
