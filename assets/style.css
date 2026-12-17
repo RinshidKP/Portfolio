@@ -18,3 +18,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 @media(max-width:380px){.card-grid.four{grid-template-columns:1fr}.interest-card{min-height:145px}}
 .facts{min-height:0}.facts p{margin-top:0;color:#ccdae5;font-size:1.05rem}.facts ul{margin:0;padding-left:1.2em;color:var(--muted)}.facts li{margin:.45em 0}.facts strong{color:var(--text)}.facts a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
 .project-detail .panel h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}.detail-list{margin:0;padding-left:1.2em;color:var(--muted);font-size:.93rem}.detail-list li{margin:.45em 0}.detail-list strong{color:var(--text)}
+
+/* Blog */
+.post-meta{color:var(--muted);font-size:.9rem;margin-top:14px}.post-meta span+span:before{content:'·';margin:0 8px;color:var(--amber)}
+.post-list{display:grid;gap:16px}.post-card{display:block;transition:transform .2s,border-color .2s}.post-card:hover{transform:translateY(-3px);border-color:var(--cyan)}.post-card h2{font-size:clamp(1.4rem,2.4vw,2rem)!important;margin:12px 0 8px!important}
+.prose{max-width:740px;margin:auto;font-size:1.06rem;color:#d3e0e9}.prose h2{font-size:clamp(1.6rem,3vw,2.3rem)!important;margin:48px 0 12px!important}.prose h3{font-size:1.2rem;margin:30px 0 8px;color:var(--text)}.prose p,.prose li{line-height:1.75}.prose ul,.prose ol{padding-left:1.3em}.prose li{margin:.4em 0}.prose strong{color:var(--text)}.prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#12283b;border:1px solid var(--line);border-radius:6px;padding:1px 6px}.prose pre{background:#0b1c2c;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;line-height:1.55}.prose pre code{background:none;border:0;padding:0;font-size:.85rem;color:#cfe6f2}
+.prose .callout{border-left:3px solid var(--amber);background:#0e2031;padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}.prose .callout p{margin:0}
+.post-footer{max-width:740px;margin:50px auto 0;padding-top:24px;border-top:1px solid var(--line)}

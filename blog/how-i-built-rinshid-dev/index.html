@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#071322" name="theme-color"/>
+<title>How I Built rinshid.dev and Got Google to Find Me | Rinshid K P</title>
+<meta content="Rinshid K P on building rinshid.dev with plain HTML and Cloudflare Pages, then making it findable for his name with Search Console, structured data, llms.txt and consistent profiles." name="description"/>
+<link href="../../assets/style.css" rel="stylesheet"/><link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://rinshid.dev/blog/how-i-built-rinshid-dev/" rel="canonical"/>
+<meta content="article" property="og:type"/><meta content="Rinshid" property="og:site_name"/>
+<meta content="How I Built rinshid.dev and Got Google to Find Me" property="og:title"/>
+<meta content="Building a personal site with plain HTML and Cloudflare Pages, then making it findable for my name: Search Console, structured data, llms.txt and consistent profiles." property="og:description"/>
+<meta content="https://rinshid.dev/blog/how-i-built-rinshid-dev/" property="og:url"/>
+<meta content="https://rinshid.dev/assets/rinshid-social-1200x630.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="image/jpeg" property="og:image:type"/><meta content="Portrait photograph of Rinshid K P" property="og:image:alt"/><meta content="en_IN" property="og:locale"/>
+<meta content="2026-12-17" property="article:published_time"/><meta content="Rinshid K P" property="article:author"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="How I Built rinshid.dev and Got Google to Find Me" name="twitter:title"/>
+<meta content="Building a personal site with plain HTML and Cloudflare Pages, then making it findable for my name: Search Console, structured data, llms.txt and consistent profiles." name="twitter:description"/>
+<meta content="https://rinshid.dev/assets/rinshid-social-1200x630.jpg" name="twitter:image"/><meta content="Portrait photograph of Rinshid K P" name="twitter:image:alt"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://rinshid.dev/blog/how-i-built-rinshid-dev/#article","headline":"How I Built rinshid.dev and Got Google to Find Me","description":"Building a personal site with plain HTML and Cloudflare Pages, then making it findable for my name with Search Console, structured data, llms.txt and consistent profiles.","url":"https://rinshid.dev/blog/how-i-built-rinshid-dev/","mainEntityOfPage":"https://rinshid.dev/blog/how-i-built-rinshid-dev/","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","image":"https://rinshid.dev/assets/rinshid-social-1200x630.jpg","keywords":"personal website, SEO, GEO, structured data, Cloudflare Pages, Google Search Console, llms.txt","author":{"@type":"Person","@id":"https://rinshid.dev/#person","name":"Rinshid K P","url":"https://rinshid.dev/"},"publisher":{"@type":"Person","@id":"https://rinshid.dev/#person","name":"Rinshid K P","url":"https://rinshid.dev/"},"isPartOf":{"@id":"https://rinshid.dev/blog/#blog"},"breadcrumb":{"@id":"https://rinshid.dev/blog/how-i-built-rinshid-dev/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://rinshid.dev/blog/how-i-built-rinshid-dev/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rinshid.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rinshid.dev/blog/"},{"@type":"ListItem","position":3,"name":"How I Built rinshid.dev and Got Google to Find Me","item":"https://rinshid.dev/blog/how-i-built-rinshid-dev/"}]}]}</script>
+</head><body><a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header"><nav aria-label="Primary" class="container nav"><a class="brand" href="../../">Rinshid <b>/</b> <small>K P</small></a><button aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰ Menu</button><div class="navlinks" id="primary-nav"><a href="../../">Home</a><a href="../../story/">My Story</a><a href="../../interests/">Interests</a><a href="../../projects/">Projects</a><a href="../../expertise/">Expertise</a><a aria-current="page" href="../">Blog</a><a href="../../connect/">Connect</a></div><a class="nav-cta" href="../../connect/">Say hello ↗</a></nav></header>
+<main id="main-content" tabindex="-1">
+<section class="page-hero"><div class="container">
+<nav aria-label="Breadcrumb" class="eyebrow"><a href="../">Blog</a> / Web · SEO</nav>
+<h1>HOW I BUILT RINSHID.DEV.</h1>
+<p>And what it took to get Google, and AI assistants, to connect my name to it.</p>
+<p class="post-meta"><span>By <a class="back" href="../../">Rinshid K P</a></span><span><time datetime="2026-12-17">17 December 2026</time></span><span>6 min read</span></p>
+</div></section>
+<section class="section"><div class="container">
+<article class="prose">
+<p>Search for “Rinshid” and you'll find plenty of us. That's the problem with a fairly rare first name: it's rare enough that people expect to find you, and common enough that they find someone else. I wanted one place on the internet that says clearly who I am, what I do and where else to find me, for people, for Google, and for the AI assistants people now ask instead.</p>
+<p>This is how I built that place, and what I did after launch to make it findable.</p>
+
+<h2>A deliberately boring stack</h2>
+<p>rinshid.dev is plain HTML, CSS and a little JavaScript. No framework, no build step, no CMS. That was a choice, not a shortcut:</p>
+<ul>
+<li><strong>Every page is complete when it arrives.</strong> Crawlers don't have to run JavaScript to read the content, which matters even more for AI crawlers than for Google.</li>
+<li><strong>Nothing to maintain.</strong> No dependencies to update, no server to patch.</li>
+<li><strong>It's fast.</strong> A few HTML files and one stylesheet, served from Cloudflare's edge.</li>
+</ul>
+<p>The code lives in a GitHub repository. Cloudflare Pages watches the <code>main</code> branch and deploys every push within about a minute. The domain is registered with Hostinger, but its nameservers point to Cloudflare, so DNS, redirects and HTTPS all live in one dashboard.</p>
+
+<h2>One address, not four</h2>
+<p>Search engines treat <code>www.rinshid.dev</code>, <code>rinshid.dev</code>, <code>/story</code> and <code>/story/</code> as possibly different pages. If they all work, your site's signals get split between them. So I made sure there is exactly one version of every URL:</p>
+<ul>
+<li>A Cloudflare <strong>redirect rule</strong> sends <code>www.rinshid.dev</code> to <code>rinshid.dev</code> with a permanent 301, keeping the path.</li>
+<li>A <code>_redirects</code> file sends paths without a trailing slash to the version with one.</li>
+<li>Every page has a <strong>canonical tag</strong> naming its one true URL.</li>
+</ul>
+
+<h2>Telling Google the site exists</h2>
+<p>Google would have found the site eventually. I didn't want to wait for eventually.</p>
+<ol>
+<li>I added rinshid.dev to <strong>Google Search Console</strong> as a Domain property and verified it with a DNS record in Cloudflare.</li>
+<li>I submitted <code>sitemap.xml</code>, which lists every page with its last-modified date.</li>
+<li>I used <strong>URL Inspection</strong> to request indexing for each page, and I do it again whenever I add or change one.</li>
+</ol>
+
+<h2>Structured data: saying who I am in a machine's language</h2>
+<p>Page text tells a reader who I am. Structured data tells a machine. Every page carries a block of JSON-LD (schema.org), and the most important one is the <code>Person</code> on the homepage. A trimmed version:</p>
+<pre><code>{
+  "@type": "Person",
+  "@id": "https://rinshid.dev/#person",
+  "name": "Rinshid K P",
+  "alternateName": ["Rinshid", "Rinshid KP"],
+  "jobTitle": "Software Engineer",
+  "worksFor": { "@type": "Organization", "name": "CloudStack AI" },
+  "sameAs": [
+    "https://www.linkedin.com/in/rinshid-polur/",
+    "https://github.com/RinshidKP/",
+    "https://www.instagram.com/itsrinshid/"
+  ]
+}</code></pre>
+<p>The <code>sameAs</code> list is the part that does the most work. It tells search engines that the person on this site is the same person behind those profiles. Other pages point back to the same <code>@id</code>: project pages describe each project as <code>SoftwareSourceCode</code> created by that person, and this post names them as its author. Breadcrumbs on every inner page describe where it sits in the site.</p>
+
+<h2>Writing for AI assistants too</h2>
+<p>More and more people ask ChatGPT, Perplexity or Google's AI Overviews instead of scrolling through results. Getting into those answers is sometimes called GEO, generative engine optimization. Most of it is the same work as SEO, plus a few extras:</p>
+<ul>
+<li><strong>An <code>llms.txt</code> file</strong> at the root, with a plain-language summary of who I am, the key facts and a map of the pages.</li>
+<li><strong>A “Who is Rinshid?” section</strong> on the homepage that states the facts in short, plain sentences: role, employer, location, focus. Humans skim it; machines quote it.</li>
+<li><strong>Not blocking AI crawlers.</strong> <code>robots.txt</code> allows everything, and I checked Cloudflare's AI Crawl Control so bots like GPTBot, ClaudeBot and PerplexityBot can read the site.</li>
+</ul>
+
+<h2>The same name everywhere</h2>
+<p>This turned out to matter as much as anything on the site itself. I went through every profile I have, including LinkedIn, GitHub, Instagram and dev.to, and made the name read <strong>Rinshid K P</strong> on all of them, with rinshid.dev as the website link. The site links out to them, they link back to the site, and the names match. That loop is what lets Google and AI assistants be confident that all of it is one person.</p>
+
+<h2>What happened</h2>
+<p>A few days after the sitemap and indexing requests, searching my name in Chrome showed rinshid.dev as the first regular result, and Google's AI Overview started listing me as a software engineer among the Rinshids.</p>
+<div class="callout"><p><strong>An honest caveat:</strong> that search was signed in to the Google account I use for Search Console, and Google personalises results for sites you visit often. The real test is a private window, signed out. Searches like “Rinshid K P” or “Rinshid software engineer” are easy to win. Plain “Rinshid” is the hard one, and it will take months, not days.</p></div>
+
+<h2>If you're doing the same</h2>
+<ul>
+<li>Pick one URL format and redirect everything else to it.</li>
+<li>Verify your domain in Search Console, submit a sitemap, and request indexing for each page.</li>
+<li>Add <code>Person</code> structured data with a <code>sameAs</code> list of your real profiles.</li>
+<li>Use exactly the same name on your site and every profile, and link them both ways.</li>
+<li>Write a short, factual “who I am” paragraph. It's the part AI answers quote.</li>
+<li>Don't block AI crawlers if you want AI assistants to know about you.</li>
+<li>Then keep adding real content. Which is why this blog exists.</li>
+</ul>
+
+<h2>What's next</h2>
+<p>A handful of pages is still a thin website. From here the work is mostly writing: posts about the things I build, from browser automation to backend systems, and getting rinshid.dev linked from more places. And patience. New sites take a while to settle in search results, and AI answers tend to catch up after that.</p>
+<p>If you've built something similar or want to compare notes, <a href="../../connect/">say hello</a>.</p>
+</article>
+<div class="post-footer"><a class="back" href="../">← All posts</a> · <a class="back" href="../../projects/">See my projects ↗</a></div>
+</div></section>
+</main>
+<section class="footer-hero"><div class="container"><div class="eyebrow">The story continues</div><h2>To be continued...</h2><p>The best chapters haven't been written yet.</p><a class="btn btn-primary" href="../../connect/">Find me elsewhere ↗</a></div></section><footer class="site-footer"><div class="container"><span>© 2026 Rinshid · A little corner of the internet</span><span>Built with HTML, CSS, JavaScript &amp; curiosity.</span></div></footer><script defer="" src="../../assets/app.js"></script></body></html>

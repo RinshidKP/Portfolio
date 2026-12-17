@@ -20,6 +20,8 @@
 - [Edu-Venture](https://rinshid.dev/projects/edu-venture/): MERN study-abroad platform connecting students with consultants (React, Node.js, Express, MongoDB, Socket.IO, Stripe); designed and built solo, frontend and backend
 - [Sol-Mate](https://rinshid.dev/projects/sol-mate/): Footwear e-commerce app with cart, coupons, wallet, Razorpay checkout and admin dashboard (Node.js, Express, MongoDB, EJS); designed and built solo, frontend and backend
 - [Expertise](https://rinshid.dev/expertise/): Technical toolkit and engineering journey
+- [Blog](https://rinshid.dev/blog/): Posts by Rinshid on building websites, backend systems and browser automation
+- [How I built rinshid.dev and got Google to find me](https://rinshid.dev/blog/how-i-built-rinshid-dev/): Building this site with plain HTML on Cloudflare Pages, and making it findable with Search Console, structured data, llms.txt and consistent profiles (December 2026)
 - [Connect](https://rinshid.dev/connect/): Contact details and verified profiles
 
 ## Verified profiles
@@ -27,3 +29,11 @@
 - [LinkedIn](https://www.linkedin.com/in/rinshid-polur/)
 - [GitHub](https://github.com/RinshidKP/)
 - [Instagram](https://www.instagram.com/itsrinshid/)
+- [dev.to](https://dev.to/rinshid)
+- [Medium](https://medium.com/@rinshid)
+- [Hashnode](https://hashnode.com/@rinshid)
+- [Peerlist](https://peerlist.io/rinshid)
+- [Product Hunt](https://www.producthunt.com/@rinshid)
+- [HackerRank](https://www.hackerrank.com/profile/rinshid)
+- [Substack](https://substack.com/@rinshid)
+- [Bluesky](https://bsky.app/profile/rinshid.dev)
