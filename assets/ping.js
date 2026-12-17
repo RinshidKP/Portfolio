@@ -1,5 +1,6 @@
 /* Ping for rinshid.dev. Load with defer alongside app.js.
-   Wide screens: Ping stands in the gap between the heading and the portrait.
+   Wide screens: Ping perches right after "RINSHID." in the heading
+   (or in the gap beside the portrait if there isn't room).
    Narrow screens: Ping sits in the portrait's top-right corner.
    Drag Ping anywhere on screen; let go and leave it alone and it flies back home.
    Tap Ping while it is away to send it home straight away. */
@@ -31,8 +32,21 @@
       if (inGap) {
         if (getComputedStyle(grid).position === 'static') grid.style.position = 'relative';
         const w = 104, h = w * 13 / 12;
-        const left = frame.offsetLeft - w / 2 - 136;
-        const top = frame.offsetTop + frame.offsetHeight * 0.30;
+        // Default: in the gap beside the portrait.
+        let left = frame.offsetLeft - w / 2 - 136;
+        let top = frame.offsetTop + frame.offsetHeight * 0.30;
+        // Preferred: perched on the baseline right after "RINSHID." in the heading.
+        const heading = document.querySelector('.hero h1');
+        if (heading) {
+          const mark = document.createElement('span');
+          mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          (heading.querySelector('em') || heading).append(mark);
+          const b = mark.getBoundingClientRect(), g = grid.getBoundingClientRect();
+          mark.remove();
+          const L = b.left - g.left - grid.clientLeft + 16;
+          const T = b.top - g.top - grid.clientTop - h + 6;
+          if (L + w + 12 <= frame.offsetLeft) { left = L; top = T; }
+        }
         pet.style.cssText = base + `width:${w}px;left:${left}px;top:${top}px`;
         shadow.style.left = (left + w / 2 - 26) + 'px';
         shadow.style.top = (top + h - 6) + 'px';
@@ -212,6 +226,8 @@
       resizeTimer = setTimeout(() => { if (lifted) land(); else place(); sync(); }, 120);
     });
     place();
+    // Web fonts change the heading's width, so measure again once they've loaded.
+    if (document.fonts) document.fonts.ready.then(() => { if (!lifted) place(); });
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
