@@ -235,3 +235,47 @@
   };
   sheet.src = new URL('ping.webp', document.currentScript.src).href;
 })();
+
+
+/* Peek: once the reader reaches the bottom of the page, Ping peeps down from the top edge of the window.
+   Tap it to go back to the top. Hides again as soon as you scroll up. */
+(() => {
+  const script = document.currentScript;
+  const hero = document.querySelector('.hero');
+  if (!script || !hero || document.querySelector('[data-ping-peek]')) return;
+  const src = new URL('ping.webp', script.src).href;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const peek = document.createElement('button');
+  peek.type = 'button';
+  peek.dataset.pingPeek = '';
+  peek.setAttribute('aria-label', 'Back to top');
+  peek.title = 'Back to top';
+  peek.style.cssText = 'position:fixed;z-index:59;top:0;right:clamp(16px,8vw,120px);width:clamp(56px,7vw,84px);aspect-ratio:12/13;padding:0;border:none;border-radius:35%;background:transparent url("' + src + '") no-repeat 0 0 / 800% 500%;cursor:pointer;transform:translateY(-105%) rotate(180deg);visibility:hidden';
+  let shown = false, heroVisible = true, frame;
+  function blink(t) {
+    const p = t % 4600;
+    const col = p < 3800 ? 0 : p < 3930 ? 1 : p < 4000 ? 2 : p < 4110 ? 3 : p < 4220 ? 4 : 5;
+    peek.style.backgroundPosition = (100 * col / 7) + '% 0%';
+    frame = requestAnimationFrame(blink);
+  }
+  function update() {
+    const doc = document.documentElement;
+    const atBottom = doc.scrollHeight - innerHeight > 200 && scrollY + innerHeight >= doc.scrollHeight - 48;
+    // Stay hidden while the hero (Ping's home) is on screen or while Ping is being dragged.
+    const show = atBottom && !heroVisible && !document.querySelector('body > [data-ping]');
+    if (show === shown) return;
+    shown = show;
+    peek.style.transition = reduced.matches ? 'none' : show ? 'transform .55s cubic-bezier(.34,1.56,.64,1),visibility 0s' : 'transform .35s ease-in,visibility 0s .35s';
+    peek.style.transform = (show ? 'translateY(-40%)' : 'translateY(-105%)') + ' rotate(180deg)';
+    peek.style.visibility = show ? 'visible' : 'hidden';
+    cancelAnimationFrame(frame);
+    if (show && !reduced.matches) frame = requestAnimationFrame(blink);
+    else peek.style.backgroundPosition = '0% 0%';
+  }
+  peek.onclick = () => scrollTo({top: 0, behavior: reduced.matches ? 'auto' : 'smooth'});
+  document.body.append(peek);
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+  addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', update);
+  reduced.addEventListener('change', () => { shown = null; update(); });
+})();
