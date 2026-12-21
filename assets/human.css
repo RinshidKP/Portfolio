@@ -1,0 +1,20 @@
+.human{scroll-margin-top:76px;background:radial-gradient(ellipse at 75% 0,#0b2338,transparent 65%),#03101f;padding:clamp(46px,6vw,88px) 0}
+.human .section-head{align-items:center;margin-bottom:34px;gap:22px}
+.human .section-head p{font-size:1rem;color:#bdd0df;line-height:1.65;margin:0;max-width:440px}
+.human h2{font:700 clamp(2rem,4.3vw,4rem)/1.04 Arial,sans-serif;letter-spacing:-.055em;margin:12px 0 0}
+.human h2 span{color:#42dbe3}
+.human h2 b{color:var(--amber)}
+.human .chapters-card{background:linear-gradient(145deg,#10263b,#081929);border:1px solid #234158;border-radius:12px;min-height:218px;padding:clamp(17px,1.8vw,26px);transition:border-color .18s,background-color .18s}
+.human .chapters-card:before{display:none}
+.human .chapter-number{display:flex;align-items:center;justify-content:space-between;color:var(--amber);font-size:.72rem;letter-spacing:.14em}
+.human svg{width:31px;height:31px;stroke:#56dbe5;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.human .panel h3{font:700 clamp(1.17rem,1.65vw,1.5rem)/1.15 'DM Sans',Arial,sans-serif;letter-spacing:-.035em;margin:25px 0 6px}
+.human .panel p{margin:0;color:#b2c5d6}
+.human .arrow{font-weight:600;font-size:.86rem;color:#56dbe5;margin-top:24px}
+.human .panel:is(:hover,:focus-visible){border-color:#52dae5;background:#102b42}
+.human .panel:is(:hover,:focus-visible) .arrow{color:#fff}
+.human .back{color:var(--amber);font-weight:700}
+.human .back:hover{text-decoration:underline}
+@media(max-width:1020px){.human .card-grid.four{grid-template-columns:repeat(2,1fr)}.human .section-head{display:block}.human .section-head p{margin-top:15px;max-width:590px}.human .chapters-card{min-height:180px}.human .panel h3{margin-top:16px}}
+@media(max-width:540px){.human{scroll-margin-top:66px;padding:36px 0}.human .section-head{margin-bottom:22px}.human .section-head p{font-size:.94rem}.human .chapters-card{padding:14px;min-height:168px}.human .chapter-number{font-size:.61rem;letter-spacing:.09em}.human svg{width:23px;height:23px}.human .panel h3{font-size:1.04rem}.human .panel p,.human .arrow{font-size:.79rem;line-height:1.4}.human .arrow{margin-top:16px}}
+@media(max-width:365px){.human .card-grid.four{grid-template-columns:1fr}}

@@ -26,3 +26,39 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 .prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#12283b;border:1px solid var(--line);border-radius:6px;padding:1px 6px}.prose pre{background:#0b1c2c;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;line-height:1.55}.prose pre code{background:none;border:0;padding:0;font-size:.85rem;color:#cfe6f2}
 .prose .callout{border-left:3px solid var(--amber);background:#0e2031;padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}.prose .callout p{margin:0}
 .post-footer{max-width:740px;margin:50px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+
+/* Reserve a perch so the navigation doesn't jump as Ping appears. */
+.site-header .nav{gap:12px}
+.nav [data-ping-peek]{
+  flex:none;width:48px;aspect-ratio:12/13;margin-right:auto;
+  border:0;padding:0;background:transparent 0 0/800% 500% no-repeat;
+  visibility:hidden;opacity:0;transform:translateY(8px);
+  transition:opacity .2s,transform .28s,visibility 0s .28s;
+}
+.nav [data-ping-peek].perched{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.nav [data-ping-peek]:hover{transform:rotate(-9deg)}
+.nav .nav-cta{margin-left:20px}
+@keyframes ping-blink{
+  0%,91%,100%{background-position:0 0}
+  93%{background-position:14.2857% 0}
+  95%{background-position:28.5714% 0}
+  97%{background-position:14.2857% 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .nav [data-ping-peek].perched:not(.watching){animation:ping-blink 5s steps(1) infinite}
+}
+@media(prefers-reduced-motion:reduce){.nav [data-ping-peek]{transition:none}}
+@media(max-width:1050px){
+  .site-header .nav-cta{display:none}
+  .site-header .navlinks{gap:12px}
+  .nav [data-ping-peek]{width:42px}
+}
+@media(min-width:681px) and (max-width:790px){
+  .site-header .navlinks a{font-size:.73rem}
+  .site-header .navlinks{gap:8px}
+}
+@media(max-width:370px){
+  .site-header .nav,.nav .identity{gap:6px}
+  .nav [data-ping-peek]{width:36px}
+  .nav .brand{font-size:1.1rem}
+}

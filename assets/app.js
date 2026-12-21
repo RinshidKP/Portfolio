@@ -8,75 +8,119 @@ const interests={bike:['🏍️','My bike, my kind of freedom','Long roads, unex
 function activateInterest(id){const data=interests[id], target=document.getElementById('interest-detail');if(!data||!target)return;document.querySelectorAll('[data-interest]').forEach(b=>{const selected=b.dataset.interest===id;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});target.innerHTML='<h3>'+data[0]+' '+data[1]+'</h3><p>'+data[2]+'</p>';target.classList.remove('reveal');void target.offsetWidth;target.classList.add('reveal')};document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>activateInterest(b.dataset.interest)));if(document.querySelector('[data-interest]'))activateInterest('bike');
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(el=>{const active=el===b;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});document.querySelectorAll('[data-category]').forEach(c=>{c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter})}));
 
-/* Ping in the header: peeps down, upside down, in the gap between the nav links and "Say hello".
-   Home page: shows once the hero Ping (next to "RINSHID.") has scrolled out of view, hides when it's back.
-   Other pages: shows once you've scrolled down a little. Tap it to go back to the top. */
+/* Keep Ping beside the site name once the nest scrolls behind the header. */
 (() => {
-  const script = document.currentScript;
   const nav = document.querySelector('.site-header .nav');
-  const cta = nav && nav.querySelector('.nav-cta');
-  if (!script || !cta || nav.querySelector('[data-ping-peek]')) return;
-  const header = nav.closest('header') || nav;
-  const src = new URL('ping.webp', script.src).href;
-  const home = !!document.querySelector('script[src*="assets/ping.js"]') && !!document.querySelector('.ride .nest');
+  const brand = nav?.querySelector('.identity, .brand');
+  if (!brand || nav.querySelector('[data-ping-peek]')) return;
+  const header = nav.closest('header');
+  const nest = document.querySelector('.ride .nest');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const peek = document.createElement('button');
-  peek.type = 'button';
-  peek.dataset.pingPeek = '';
-  peek.setAttribute('aria-label', 'Ping the owl: back to top');
-  peek.title = 'Back to top';
-  peek.style.cssText = 'position:absolute;z-index:5;top:0;left:0;width:54px;aspect-ratio:12/13;padding:0;border:none;border-radius:35%;background:transparent url("' + src + '") no-repeat 0 0 / 800% 500%;cursor:pointer;transform:translateY(-105%) rotate(180deg);visibility:hidden';
-  if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative';
-  nav.append(peek);
-  let shown = false, frame;
-  function place() {
-    // Centre Ping between "Say hello" and whatever visible item sits left of it (the links, or the menu button on small screens).
-    const n = nav.getBoundingClientRect(), c = cta.getBoundingClientRect();
-    let left = n.left;
-    for (const el of nav.children) {
-      if (el === cta || el === peek) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width && r.right <= c.left && r.right > left) left = r.right;
+  const ping = document.createElement('button');
+  ping.type = 'button';
+  ping.dataset.pingPeek = '';
+  ping.setAttribute('aria-label', 'Ping the owl: back to top');
+  ping.title = 'Back to top';
+  ping.style.backgroundImage = 'url(' + new URL('ping.webp', document.currentScript.src).href + ')';
+  brand.after(ping);
+
+  let gazeTimer, gazeFrame, pointer;
+  function lookAhead() {
+    clearTimeout(gazeTimer);
+    cancelAnimationFrame(gazeFrame);
+    gazeFrame = 0;
+    ping.style.removeProperty('background-position');
+    ping.classList.remove('watching');
+  }
+  function lookAtPointer() {
+    gazeFrame = 0;
+    const rect = ping.getBoundingClientRect();
+    const dx = pointer.x - rect.left - rect.width / 2;
+    const dy = pointer.y - rect.top - rect.height / 2;
+    const index = (Math.round(Math.atan2(dx, -dy) * 8 / Math.PI) + 16) % 16;
+    ping.classList.add('watching');
+    ping.style.backgroundPosition = Math.hypot(dx, dy) < 14 ? '0% 0%' :
+      ((index % 8) * 100 / 7) + '% ' + (index < 8 ? 75 : 100) + '%';
+    if (run) gazeFrame = requestAnimationFrame(lookAtPointer);
+  }
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduced.matches || !ping.classList.contains('perched')) return;
+    pointer = {x:event.clientX, y:event.clientY};
+    if (!gazeFrame) gazeFrame = requestAnimationFrame(lookAtPointer);
+    clearTimeout(gazeTimer);
+    gazeTimer = setTimeout(lookAhead, 1300);
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', lookAhead);
+  let timer, run;
+  function stopRun() {
+    clearTimeout(timer);
+    timer = undefined;
+    if (run) run.cancel();
+    run = null;
+  }
+  function schedule(delay = 18000 + Math.random() * 14000) {
+    if (!ping.classList.contains('perched') || document.hidden || reduced.matches ||
+        timer !== undefined || run || !ping.animate) return;
+    timer = setTimeout(dash, delay);
+  }
+  function dash() {
+    timer = undefined;
+    if (ping.matches(':hover,:focus-visible') || menuButton?.getAttribute('aria-expanded') === 'true') {
+      schedule(4000);
+      return;
     }
-    const w = peek.offsetWidth, gap = c.left - left;
-    const x = gap >= w + 16 ? left + (gap - w) / 2 : c.left - w - 8;
-    peek.style.left = (x - n.left) + 'px';
-    peek.style.top = (header.getBoundingClientRect().top - n.top) + 'px';
-  }
-  function blink(t) {
-    const p = t % 4600;
-    const col = p < 3800 ? 0 : p < 3930 ? 1 : p < 4000 ? 2 : p < 4110 ? 3 : p < 4220 ? 4 : 5;
-    peek.style.backgroundPosition = (100 * col / 7) + '% 0%';
-    frame = requestAnimationFrame(blink);
-  }
-  function homePingHidden() {
-    // The hero Ping (or the portrait it sits by, while Ping loads or is being dragged) is out of view.
-    const el = document.querySelector('.ride [data-ping]') || document.querySelector('.ride .nest');
-    const r = el.getBoundingClientRect();
-    return r.bottom <= header.getBoundingClientRect().bottom || r.top >= innerHeight;
+    const target = menuButton?.offsetWidth ? menuButton : primaryNav;
+    if (!target) return;
+    const space = target.getBoundingClientRect().left - ping.getBoundingClientRect().right - 7;
+    if (space < 12) return;
+    // Same eight wing frames and cadence as the nest and drag animations.
+    const beat = 105;
+    const count = Math.max(8, Math.ceil(space / 26));
+    const leg = count * beat;
+    const pause = 850;
+    const total = 2 * leg + pause;
+    const frames = [];
+    function flight(start, outbound) {
+      const row = outbound ? 1 : 2;
+      for (let i = 0; i < count; i++) {
+        const position = (i % 8) * 100 / 7 + '% ' + row * 25 + '%';
+        // Hold each sprite frame while the owl travels smoothly along the arc.
+        for (const edge of [0, 1]) {
+          const t = (i + edge) / count;
+          const progress = (1 - Math.cos(Math.PI * t)) / 2;
+          const x = space * (outbound ? progress : 1 - progress);
+          const y = -Math.sin(Math.PI * t) * Math.min(8, space / 10);
+          frames.push({offset:(start + t * leg) / total,
+            translate:x+'px '+y+'px',backgroundPosition:position});
+        }
+      }
+    }
+    flight(0, true);
+    for (const time of [leg, leg + pause]) {
+      frames.push({offset:time / total,translate:space+'px 0px',backgroundPosition:'0% 0%'});
+    }
+    flight(leg + pause, false);
+    run = ping.animate(frames, {duration:total});
+    run.onfinish = () => { run = null; schedule(); };
   }
   function update() {
-    const show = home ? homePingHidden() : scrollY > 160;
-    if (show === shown) return;
-    shown = show;
-    peek.style.transition = reduced.matches ? 'none' : show ? 'transform .55s cubic-bezier(.34,1.56,.64,1),visibility 0s' : 'transform .3s ease-in,visibility 0s .3s';
-    peek.style.transform = (show ? 'translateY(-36%)' : 'translateY(-105%)') + ' rotate(180deg)';
-    peek.style.visibility = show ? 'visible' : 'hidden';
-    cancelAnimationFrame(frame);
-    if (show && !reduced.matches) frame = requestAnimationFrame(blink);
-    else peek.style.backgroundPosition = '0% 0%';
+    const away = nest ? nest.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom : scrollY > 160;
+    ping.classList.toggle('perched', away);
+    if (!away || document.hidden || reduced.matches) { stopRun(); lookAhead(); }
+    else schedule(3200);
   }
-  let queued = false;
-  function onScroll() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; update(); });
-  }
-  peek.onclick = () => scrollTo({top: 0, behavior: reduced.matches ? 'auto' : 'smooth'});
-  addEventListener('scroll', onScroll, {passive: true});
-  addEventListener('resize', () => { place(); update(); });
-  reduced.addEventListener('change', () => { shown = null; update(); });
-  if (document.fonts) document.fonts.ready.then(place);
-  place();
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  ping.addEventListener('pointerenter', () => run?.pause());
+  ping.addEventListener('pointerleave', () => run?.play());
+  ping.addEventListener('focus', () => { if (ping.matches(':focus-visible')) { stopRun(); schedule(); } });
+  new ResizeObserver(() => { stopRun(); update(); }).observe(nav);
+  ping.onclick = () => {
+    closeMenu();
+    scrollTo({top:0, behavior:reduced.matches ? 'instant' : 'smooth'});
+  };
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  addEventListener('pageshow', update);
   update();
 })();
