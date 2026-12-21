@@ -1,25 +1,15 @@
-/* Ping for rinshid.dev. Load with defer alongside app.js.
-   Wide screens: Ping perches right after "RINSHID." in the heading
-   (or in the gap beside the portrait if there isn't room).
-   Narrow screens: Ping sits in the portrait's top-right corner.
-   Drag Ping anywhere on screen; let go and leave it alone and it flies back home.
-   Tap Ping while it is away to send it home straight away. */
+/* Ping lives on the branch, can be dragged, and flies back to the nest. */
 (() => {
-  const frame = document.querySelector('.hero .portrait-frame');
-  const grid = frame && frame.parentElement;
-  if (!frame || !grid || grid.querySelector('[data-ping]')) return;
+  const frame = document.querySelector('.ride .nest');
+  if (!frame || frame.querySelector('[data-ping]')) return;
   const sheet = new Image();
   sheet.onload = () => {
     const pet = document.createElement('button');
     pet.type = 'button';
     pet.dataset.ping = '';
-    const shadow = document.createElement('div');
-    shadow.setAttribute('aria-hidden', 'true');
-    shadow.style.cssText = 'position:absolute;z-index:2;width:52px;height:10px;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);pointer-events:none;transition:opacity .2s';
     const base = `position:absolute;z-index:3;aspect-ratio:12/13;padding:0;border:none;border-radius:35%;background:transparent url("${sheet.src}") no-repeat 0 0 / 800% 500%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline-offset:-2px;`;
-    const wide = matchMedia('(min-width: 1060px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let frameId, start, visible = false, looking = -1, last = '', inGap = false;
+    let frameId, start, visible = false, looking = -1, last = '';
 
     // Drag state. While dragged, Ping is lifted onto <body> so the portrait frame can't clip it.
     const HOME_DELAY = 900; // ms Ping waits after being let go before flying home
@@ -27,35 +17,9 @@
     let lifted = false, drag = null, ret = null, idle, hx = 0, hy = 0, face = 1, skipClick = false;
 
     function place() {
-      inGap = wide.matches;
       last = '';
-      if (inGap) {
-        if (getComputedStyle(grid).position === 'static') grid.style.position = 'relative';
-        const w = 104, h = w * 13 / 12;
-        // Default: in the gap beside the portrait.
-        let left = frame.offsetLeft - w / 2 - 136;
-        let top = frame.offsetTop + frame.offsetHeight * 0.30;
-        // Preferred: perched on the baseline right after "RINSHID." in the heading.
-        const heading = document.querySelector('.hero h1');
-        if (heading) {
-          const mark = document.createElement('span');
-          mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-          (heading.querySelector('em') || heading).append(mark);
-          const b = mark.getBoundingClientRect(), g = grid.getBoundingClientRect();
-          mark.remove();
-          const L = b.left - g.left - grid.clientLeft + 16;
-          const T = b.top - g.top - grid.clientTop - h + 6;
-          if (L + w + 12 <= frame.offsetLeft) { left = L; top = T; }
-        }
-        pet.style.cssText = base + `width:${w}px;left:${left}px;top:${top}px`;
-        shadow.style.left = (left + w / 2 - 26) + 'px';
-        shadow.style.top = (top + h - 6) + 'px';
-        grid.append(pet, shadow);
-      } else {
-        pet.style.cssText = base + 'top:3%;right:3%;width:clamp(48px,18%,78px)';
-        shadow.remove();
-        frame.append(pet);
-      }
+      pet.style.cssText = base + 'width:34%;left:36%;bottom:20%';
+      frame.append(pet);
     }
     function draw(row, col) {
       const pos = (100 * col / 7) + '% ' + (row * 25) + '%';
@@ -82,7 +46,6 @@
       pet.style.cssText = base + `z-index:60;width:${r.width}px;left:${hx}px;top:${hy}px;cursor:grabbing`;
       last = '';
       document.body.append(pet);
-      shadow.style.opacity = '.3';
       lifted = true;
     }
     function land() {
@@ -131,15 +94,8 @@
         const x = (1 - Math.cos(2 * Math.PI * u)) / 2;
         const y = Math.sin(Math.PI * u);
         const flap = Math.floor(ms / 105) % 8;
-        if (inGap) {
-          // Fly right over the portrait, then come back to the same spot.
-          pet.style.transform = 'translate(' + (x * frame.offsetWidth * .55) + 'px,' + (-y * 70) + 'px)';
-          shadow.style.opacity = String(1 - y * .8);
-          draw(u < .5 ? 1 : 2, flap);
-        } else {
-          pet.style.transform = 'translate(' + (-x * frame.clientWidth * .65) + 'px,' + (-y * frame.clientHeight * .022) + 'px)';
-          draw(u < .5 ? 2 : 1, flap);
-        }
+        pet.style.transform = `translate(${-x * frame.clientWidth}px,${-y * frame.clientHeight * .55}px)`;
+        draw(u < .5 ? 2 : 1, flap);
         if (u === 1) reset();
       } else if (looking >= 0) draw(3 + (looking >> 3), looking % 8);
       else {
@@ -151,7 +107,6 @@
     function reset() {
       start = null;
       pet.style.transform = '';
-      shadow.style.opacity = '1';
       draw(0, 0);
     }
     function sync() {
@@ -226,8 +181,6 @@
       resizeTimer = setTimeout(() => { if (lifted) land(); else place(); sync(); }, 120);
     });
     place();
-    // Web fonts change the heading's width, so measure again once they've loaded.
-    if (document.fonts) document.fonts.ready.then(() => { if (!lifted) place(); });
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();

@@ -18,7 +18,7 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
   if (!script || !cta || nav.querySelector('[data-ping-peek]')) return;
   const header = nav.closest('header') || nav;
   const src = new URL('ping.webp', script.src).href;
-  const home = !!document.querySelector('script[src$="ping.js"]') && !!document.querySelector('.hero .portrait-frame');
+  const home = !!document.querySelector('script[src$="ping.js"]') && !!document.querySelector('.ride .nest');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const peek = document.createElement('button');
   peek.type = 'button';
@@ -51,7 +51,7 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
   }
   function homePingHidden() {
     // The hero Ping (or the portrait it sits by, while Ping loads or is being dragged) is out of view.
-    const el = document.querySelector('.hero [data-ping]') || document.querySelector('.hero .portrait-frame');
+    const el = document.querySelector('.ride [data-ping]') || document.querySelector('.ride .nest');
     const r = el.getBoundingClientRect();
     return r.bottom <= header.getBoundingClientRect().bottom || r.top >= innerHeight;
   }
