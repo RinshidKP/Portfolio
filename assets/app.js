@@ -18,7 +18,7 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
   if (!script || !cta || nav.querySelector('[data-ping-peek]')) return;
   const header = nav.closest('header') || nav;
   const src = new URL('ping.webp', script.src).href;
-  const home = !!document.querySelector('script[src$="ping.js"]') && !!document.querySelector('.ride .nest');
+  const home = !!document.querySelector('script[src*="assets/ping.js"]') && !!document.querySelector('.ride .nest');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const peek = document.createElement('button');
   peek.type = 'button';
