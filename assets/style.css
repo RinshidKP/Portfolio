@@ -62,3 +62,4 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
   .nav [data-ping-peek]{width:36px}
   .nav .brand{font-size:1.1rem}
 }
+.prose .table-wrap{overflow-x:auto;margin:24px 0}.prose table{width:100%;border-collapse:collapse}.prose th,.prose td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}.prose th{color:var(--cyan);font-size:.85rem}

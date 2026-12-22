@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#071322" name="theme-color"/>
+<title>Is Your Website Visible to AI Search? | Rinshid K P</title>
+<meta content="Rinshid K P on SeenByAI, a free CLI that tests whether ChatGPT, Claude and Perplexity can reach your website, and what it found on six well-known sites." name="description"/>
+<link href="../../assets/style.css" rel="stylesheet"/><link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://rinshid.dev/blog/is-your-website-visible-to-ai-search/" rel="canonical"/>
+<meta content="article" property="og:type"/><meta content="Rinshid" property="og:site_name"/>
+<meta content="Is Your Website Visible to AI Search? I Built a Tool to Check" property="og:title"/>
+<meta content="Rinshid K P on SeenByAI, a free CLI that tests whether ChatGPT, Claude and Perplexity can reach your website, and what it found on six well-known sites." property="og:description"/>
+<meta content="https://rinshid.dev/blog/is-your-website-visible-to-ai-search/" property="og:url"/>
+<meta content="https://rinshid.dev/assets/rinshid-social-1200x630.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="image/jpeg" property="og:image:type"/><meta content="Portrait photograph of Rinshid K P" property="og:image:alt"/><meta content="en_IN" property="og:locale"/>
+<meta content="2026-12-22" property="article:published_time"/><meta content="Rinshid K P" property="article:author"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Is Your Website Visible to AI Search? I Built a Tool to Check" name="twitter:title"/>
+<meta content="Rinshid K P on SeenByAI, a free CLI that tests whether ChatGPT, Claude and Perplexity can reach your website, and what it found on six well-known sites." name="twitter:description"/>
+<meta content="https://rinshid.dev/assets/rinshid-social-1200x630.jpg" name="twitter:image"/><meta content="Portrait photograph of Rinshid K P" name="twitter:image:alt"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/#article","headline":"Is Your Website Visible to AI Search? I Built a Tool to Check","description":"Rinshid K P on SeenByAI, a free CLI that tests whether ChatGPT, Claude and Perplexity can reach your website, and what it found on six well-known sites.","url":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/","mainEntityOfPage":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"en","image":"https://rinshid.dev/assets/rinshid-social-1200x630.jpg","keywords":"GEO, generative engine optimization, AI search, AI crawlers, robots.txt, llms.txt, GPTBot, ClaudeBot, PerplexityBot","author":{"@type":"Person","@id":"https://rinshid.dev/#person","name":"Rinshid K P","url":"https://rinshid.dev/"},"publisher":{"@type":"Person","@id":"https://rinshid.dev/#person","name":"Rinshid K P","url":"https://rinshid.dev/"},"about":{"@id":"https://rinshid.dev/projects/seenbyai/#project"},"isPartOf":{"@id":"https://rinshid.dev/blog/#blog"},"breadcrumb":{"@id":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rinshid.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://rinshid.dev/blog/"},{"@type":"ListItem","position":3,"name":"Is Your Website Visible to AI Search? I Built a Tool to Check","item":"https://rinshid.dev/blog/is-your-website-visible-to-ai-search/"}]}]}</script>
+</head><body><a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header"><nav aria-label="Primary" class="container nav"><a class="brand" href="../../">Rinshid <b>/</b> <small>K P</small></a><button aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰ Menu</button><div class="navlinks" id="primary-nav"><a href="../../">Home</a><a href="../../story/">My Story</a><a href="../../interests/">Interests</a><a href="../../projects/">Projects</a><a href="../../expertise/">Expertise</a><a aria-current="page" href="../">Blog</a><a href="../../connect/">Connect</a></div><a class="nav-cta" href="../../connect/">Say hello ↗</a></nav></header>
+<main id="main-content" tabindex="-1">
+<section class="page-hero"><div class="container">
+<nav aria-label="Breadcrumb" class="eyebrow"><a href="../">Blog</a> / GEO · Tools</nav>
+<h1>IS YOUR WEBSITE VISIBLE TO AI SEARCH?</h1>
+<p>I built a free command-line tool to check, then ran it on six well-known sites.</p>
+<p class="post-meta"><span>By <a class="back" href="../../">Rinshid K P</a></span><span><time datetime="2026-12-22">22 December 2026</time></span><span>4 min read</span></p>
+</div></section>
+<section class="section"><div class="container">
+<article class="prose">
+<p>A website can rank on Google and still be closed to ChatGPT, Claude or Perplexity. Each of them sends its own crawlers, and each crawler can be blocked separately, sometimes by a setting the site owner never looked at. Nothing tells you when it happens.</p>
+<p>In <a href="../how-i-built-rinshid-dev/">my last post</a> I wrote about making this site readable for AI assistants. Checking that by hand meant looking in several different places. So I built <a href="../../projects/seenbyai/">SeenByAI</a>, which does it with one command:</p>
+<pre><code>npx seenbyai https://yoursite.com</code></pre>
+<p>It's free, MIT licensed and <a href="https://www.npmjs.com/package/seenbyai" rel="noopener noreferrer" target="_blank">on npm</a>. You need Node.js 22.13 or newer.</p>
+
+<h2>What it checks</h2>
+<p>Version 0.1.0 runs five checks. The weights show how much each one counts towards a score out of 100:</p>
+<ul>
+<li><strong>CDN blocking (25).</strong> It requests your page as a normal browser, then as nine AI crawlers, and compares the answers. A firewall can turn a crawler away before <code>robots.txt</code> is ever read.</li>
+<li><strong>robots.txt rules (20).</strong> It reads your rules for eleven AI crawlers and user agents.</li>
+<li><strong>Indexing signals (10).</strong> A stray <code>noindex</code>, a missing title or description, the canonical URL and Open Graph tags.</li>
+<li><strong>Sitemap (5).</strong> Whether it's valid, has dates and is listed in <code>robots.txt</code>.</li>
+<li><strong>llms.txt (3).</strong> Whether you have one, in the right format.</li>
+</ul>
+<p>Access counts for the most, because if a crawler can't fetch your page, nothing else on it matters. Every problem comes with the evidence and a suggested fix.</p>
+
+<h2>What six well-known sites look like</h2>
+<p>I recorded these results on 22 December 2026 to use as test data:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Site</th><th scope="col">Score</th><th scope="col">AI crawlers let in</th></tr></thead>
+<tbody>
+<tr><td>github.com</td><td>96</td><td>All 9</td></tr>
+<tr><td>wikipedia.org</td><td>86</td><td>8 of 9</td></tr>
+<tr><td>example.com</td><td>79</td><td>All 9</td></tr>
+<tr><td>nytimes.com</td><td>24</td><td>None</td></tr>
+<tr><td>reddit.com</td><td>8</td><td>5 of 9</td></tr>
+<tr><td>stackoverflow.com</td><td>0*</td><td>None</td></tr>
+</tbody></table></div>
+<p><small>* Stack Overflow answered with a bot challenge, so most of its checks couldn't run and the score covers only part of the site.</small></p>
+<ul>
+<li><strong>GitHub</strong> let every crawler in and has an <code>llms.txt</code> with 117 links. It lost points only because its sitemap has no dates.</li>
+<li><strong>The New York Times</strong> blocked all of them twice: in <code>robots.txt</code>, and with a 403 from its CDN.</li>
+<li><strong>Reddit</strong> disallowed every AI crawler in <code>robots.txt</code>, but its servers still answered five of the nine.</li>
+<li><strong>Stack Overflow</strong> answered Claude's crawlers with <code>402 Payment Required</code>, which is Cloudflare's pay-per-crawl.</li>
+<li><strong>Wikipedia</strong> refused only ClaudeBot, which collects training data. Claude's search crawler got through.</li>
+</ul>
+<div class="callout"><p><strong>A low score isn't always a mistake.</strong> Large publishers may block AI crawlers on purpose. The score tells you how open a site is to AI search, not how good it is. The problem is being closed without knowing it.</p></div>
+
+<h2>Training and search are different crawlers</h2>
+<p>This is the distinction most worth knowing. GPTBot and ClaudeBot collect training data. OAI-SearchBot, Claude-SearchBot and PerplexityBot help AI search find and cite pages. You can block the first group and stay visible in the second:</p>
+<pre><code>User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /</code></pre>
+<p>SeenByAI shows blocked training crawlers but doesn't mark you down for them.</p>
+
+<h2>What it can't tell you yet</h2>
+<ul>
+<li><strong>It imitates crawlers by name only.</strong> Sites can also verify real crawlers by IP address, so they may treat the real one differently. Results that depend on this are marked “likely”.</li>
+<li><strong>Three checks are still missing.</strong> Content that needs JavaScript, structured data and how clearly a page answers questions all need a headless browser. The current score covers 63% of the planned weighting, and the report says so.</li>
+<li><strong>A good score doesn't promise citations.</strong> It means AI engines can reach and read your site. Whether they quote it depends on what you've written.</li>
+</ul>
+
+<h2>Try it on your site</h2>
+<pre><code>npx seenbyai https://yoursite.com --verbose</code></pre>
+<p>If you want to keep it that way, add <code>--fail-under 70</code> in CI and the build fails when the score drops below 70.</p>
+<p>Next I'm adding the three missing checks, then a web version with reports you can share. If it gets something wrong about your site, <a href="../../connect/">tell me</a>. That's the most useful feedback I can get right now.</p>
+</article>
+<div class="post-footer"><a class="back" href="../">← All posts</a> · <a class="back" href="../../projects/seenbyai/">About SeenByAI ↗</a></div>
+</div></section>
+</main>
+<section class="footer-hero"><div class="container"><div class="eyebrow">The story continues</div><h2>To be continued...</h2><p>The best chapters haven't been written yet.</p><a class="btn btn-primary" href="../../connect/">Find me elsewhere ↗</a></div></section><footer class="site-footer"><div class="container"><span>© 2026 Rinshid · A little corner of the internet</span><span>Built with HTML, CSS, JavaScript &amp; curiosity.</span></div></footer><script defer="" src="../../assets/app.js"></script></body></html>

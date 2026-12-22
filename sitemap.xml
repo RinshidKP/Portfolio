@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rinshid.dev/</loc><lastmod>2026-12-17</lastmod>
+    <loc>https://rinshid.dev/</loc><lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://rinshid.dev/story/</loc><lastmod>2026-12-12</lastmod>
@@ -10,7 +10,10 @@
     <loc>https://rinshid.dev/interests/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/projects/</loc><lastmod>2026-12-12</lastmod>
+    <loc>https://rinshid.dev/projects/</loc><lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://rinshid.dev/projects/seenbyai/</loc><lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://rinshid.dev/projects/edu-venture/</loc><lastmod>2026-12-12</lastmod>
@@ -22,7 +25,10 @@
     <loc>https://rinshid.dev/expertise/</loc><lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://rinshid.dev/blog/</loc><lastmod>2026-12-17</lastmod>
+    <loc>https://rinshid.dev/blog/</loc><lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://rinshid.dev/blog/is-your-website-visible-to-ai-search/</loc><lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://rinshid.dev/blog/how-i-built-rinshid-dev/</loc><lastmod>2026-12-17</lastmod>

@@ -16,11 +16,13 @@
 - [Home](https://rinshid.dev/): Introduction, toolkit, highlights and quick facts
 - [My Story](https://rinshid.dev/story/): Rinshid's journey in five chapters, from Kerala to software engineering
 - [Interests](https://rinshid.dev/interests/): Life beyond work
-- [Projects & Achievements](https://rinshid.dev/projects/): Edu-Venture, Sol-Mate, professional work at CloudStack AI and awards
+- [Projects & Achievements](https://rinshid.dev/projects/): SeenByAI, Edu-Venture, Sol-Mate, professional work at CloudStack AI and awards
+- [SeenByAI](https://rinshid.dev/projects/seenbyai/): Free command-line tool that checks whether AI search engines such as ChatGPT, Claude and Perplexity can reach a website, with a score and fixes (TypeScript, Node.js); run with `npx seenbyai <url>`
 - [Edu-Venture](https://rinshid.dev/projects/edu-venture/): MERN study-abroad platform connecting students with consultants (React, Node.js, Express, MongoDB, Socket.IO, Stripe); designed and built solo, frontend and backend
 - [Sol-Mate](https://rinshid.dev/projects/sol-mate/): Footwear e-commerce app with cart, coupons, wallet, Razorpay checkout and admin dashboard (Node.js, Express, MongoDB, EJS); designed and built solo, frontend and backend
 - [Expertise](https://rinshid.dev/expertise/): Technical toolkit and engineering journey
 - [Blog](https://rinshid.dev/blog/): Posts by Rinshid on building websites, backend systems and browser automation
+- [Is your website visible to AI search?](https://rinshid.dev/blog/is-your-website-visible-to-ai-search/): What SeenByAI checks, results for six well-known sites, and how training and search crawlers differ (December 2026)
 - [How I built rinshid.dev and got Google to find me](https://rinshid.dev/blog/how-i-built-rinshid-dev/): Building this site with plain HTML on Cloudflare Pages, and making it findable with Search Console, structured data, llms.txt and consistent profiles (December 2026)
 - [Connect](https://rinshid.dev/connect/): Contact details and verified profiles
 
